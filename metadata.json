@@ -1,0 +1,7 @@
+{
+  "name": "Fútbol Martes: Gestor de Ligas",
+  "description": "Una aplicación integral para el seguimiento de partidos de fútbol los martes, con clasificaciones automáticas, tablas de goleadores y análisis con IA estilo relator argentino.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
