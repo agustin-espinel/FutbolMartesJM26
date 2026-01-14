@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
-import { Player, Match, Standing, ScorerEntry, NextMatch } from './types';
+import { Player, Match, Standing, NextMatch } from './types';
 import { calculateStandings, calculateScorers } from './utils/statsEngine';
 import { getLeagueAnalysis } from './services/geminiService';
 import { loadStoredData, saveMatches, savePlayers, saveNextMatch, clearAllData, getNextTuesdayDate } from './services/dataService';

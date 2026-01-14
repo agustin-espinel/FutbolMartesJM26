@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { Player, Match, Standing, ScorerEntry } from '../types';
+import { Player, Match, Standing } from '../types';
 import { X, Trophy, Target, Star, Calendar, ArrowLeft } from 'lucide-react';
 
 interface Props {

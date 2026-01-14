@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import { X, Share2, Copy, CheckCircle2, MessageSquare, Info, AlertTriangle, Rocket, ExternalLink } from 'lucide-react';
+import { X, Share2, Copy, CheckCircle2, MessageSquare, Info, AlertTriangle, Rocket } from 'lucide-react';
 import { SHARED_SHEET_ID } from '../constants';
 import DeploymentModal from './DeploymentModal';
 

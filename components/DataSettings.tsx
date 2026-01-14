@@ -1,7 +1,7 @@
 
 import React, { useState } from 'react';
 import { Player, Match } from '../types';
-import { X, Download, Upload, Trash2, Sparkles, Database, FileSpreadsheet, RefreshCw, ExternalLink, AlertCircle, CheckCircle2, Wifi } from 'lucide-react';
+import { X, Database, FileSpreadsheet, RefreshCw, Trash2, Sparkles, Wifi } from 'lucide-react';
 import { GoogleGenAI } from "@google/genai";
 import { fetchFromSheets } from '../services/googleSheetsService';
 import { SHARED_SHEET_ID } from '../constants';
@@ -15,7 +15,6 @@ interface Props {
 }
 
 const DataSettings: React.FC<Props> = ({ players, matches, onImport, onClose, onClear }) => {
-  const [jsonInput, setJsonInput] = useState('');
   const [aiInput, setAiInput] = useState('');
   const [sheetId, setSheetId] = useState(SHARED_SHEET_ID || localStorage.getItem('pitchpulse_sheet_id') || '');
   const [isProcessing, setIsProcessing] = useState(false);
@@ -50,7 +49,8 @@ const DataSettings: React.FC<Props> = ({ players, matches, onImport, onClose, on
   const handleAiImport = async () => {
     if (!aiInput.trim()) return;
     setIsProcessing(true);
-    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    const apiKey = (process.env as any).API_KEY;
+    const ai = new GoogleGenAI({ apiKey });
     const prompt = `
       Convert text into JSON. Players: ${JSON.stringify(players.map(p => ({ id: p.id, name: p.name })))}.
       Output ONLY JSON: { "matches": [{ "id": "string", "date": "YYYY-MM-DD", "homeTeam": ["id"], "awayTeam": ["id"], "homeScore": number, "awayScore": number, "scorers": [{"playerId": "id", "count": number}], "potmId": "id" }] }

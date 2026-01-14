@@ -7,7 +7,8 @@ export const getLeagueAnalysis = async (
   matches: Match[],
   scorers: ScorerEntry[]
 ): Promise<string> => {
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  const apiKey = (process.env as any).API_KEY;
+  const ai = new GoogleGenAI({ apiKey });
   
   const prompt = `
     Actúa como un relator de fútbol argentino apasionado (estilo Mariano Closs o el Pollo Vignolo). 

@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { X, Rocket, Github, Globe, Key, AlertTriangle, MoveRight, Download, CheckCircle2 } from 'lucide-react';
+import { X, Rocket, Github, Globe, Key, Download, CheckCircle2 } from 'lucide-react';
 
 interface Props {
   onClose: () => void;

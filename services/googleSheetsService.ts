@@ -22,7 +22,7 @@ const parseCSV = (text: string) => {
   
   console.log("Cabeceras detectadas:", headers);
 
-  return lines.slice(1).map((line, lineIdx) => {
+  return lines.slice(1).map((line) => {
     // Regex para separar por comas respetando las que están dentro de comillas
     const values = line.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(v => v.replace(/^"|"$/g, '').trim());
     return headers.reduce((obj: any, header, i) => {
@@ -55,33 +55,26 @@ export const fetchFromSheets = async (sheetId: string) => {
     }
 
     // 1. Crear lista de jugadores
-    const players: Player[] = rawPlayers.map((p, idx) => {
+    const players: Player[] = rawPlayers.map((p: any) => {
       const name = p.name || p.nombre || '';
       return {
         id: p.id || `p-${normalize(name).replace(/\s+/g, '-')}`, // Generar ID basado en nombre si no hay
         name: name.trim()
       };
-    }).filter(p => p.name !== '');
+    }).filter((p: Player) => p.name !== '');
 
     console.log("Jugadores procesados:", players);
 
     // 2. Procesar partidos
-    const matches: Match[] = rawMatches.map((m, idx) => {
-      const homeNames = (m.hometeam || m.homeTeam || m.local || '').split(',').map(n => normalize(n)).filter(Boolean);
-      const awayNames = (m.awayteam || m.awayTeam || m.visitante || '').split(',').map(n => normalize(n)).filter(Boolean);
+    const matches: Match[] = rawMatches.map((m: any, idx) => {
+      const homeNames = (m.hometeam || m.homeTeam || m.local || '').split(',').map((n: string) => normalize(n)).filter(Boolean);
+      const awayNames = (m.awayteam || m.awayTeam || m.visitante || '').split(',').map((n: string) => normalize(n)).filter(Boolean);
 
       // Buscamos los IDs de los jugadores por su nombre normalizado
       const findIdByName = (name: string) => players.find(p => normalize(p.name) === name)?.id;
 
       const homeTeam = homeNames.map(findIdByName).filter((id): id is string => !!id);
       const awayTeam = awayNames.map(findIdByName).filter((id): id is string => !!id);
-
-      if (homeTeam.length === 0 || awayTeam.length === 0) {
-        console.warn(`Partido fila ${idx + 2} saltado: No se encontraron jugadores válidos.`, {
-          originalHome: m.hometeam,
-          matchedHome: homeTeam
-        });
-      }
 
       // Goleadores: "Alex:2, Ben:1"
       const scorers: Goal[] = (m.scorers || m.goleadores || '').split(',')
@@ -106,8 +99,6 @@ export const fetchFromSheets = async (sheetId: string) => {
         potmId: potmId || ''
       };
     }).filter(m => m.homeTeam.length > 0 && m.awayTeam.length > 0);
-
-    console.log("Partidos finales procesados:", matches.length);
 
     return { players, matches };
   } catch (error: any) {
